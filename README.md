@@ -6,7 +6,7 @@ Ten stages, a mini project for each one, and a capstone app that ties everything
 | | |
 |---|---|
 | **Who it's for** | Developers who can already build and deploy a web app. Projects assume TypeScript/Next.js; Python-first courses are flagged. |
-| **Time** | About 25 weeks of stages plus an 8-week capstone: roughly 33 weeks, or 300-320 hours, at 9-10 hours a week (estimates) |
+| **Pace** | Your own: a stage is done when its mini project passes its "done when" check |
 | **Cost** | $0: free courses, free model tiers, local models and free hosting tiers with no card |
 | **Full details** | [ROADMAP.md](ROADMAP.md) has every link, what to skip, "done when" criteria and the full capstone spec |
 
@@ -58,7 +58,7 @@ Stage 9, AI system design, is the skill of drawing this diagram for a new produc
 
 1. **Evals start in Stage 2, not at the end.** Every mini project ships with a small test file. Stages 5-7 then run as one loop: traces, then error analysis, then evals, then evals gating every cost cut.
 2. **Deploy from Stage 2 onward.** You already know how to ship web apps, so Stage 8 covers only the AI-specific problems.
-3. **System design runs alongside.** Read 1-2 hours a week from Stage 2, then spend two dedicated weeks on design before the capstone.
+3. **System design runs alongside.** Start reading from Stage 2, then do the design exercises before the capstone.
 
 ---
 
@@ -80,18 +80,18 @@ flowchart LR
   S8 --> S9["9 System design"] --> C["Capstone"]
 ```
 
-| # | Stage | Weeks | Start with (free) | Mini project | Done when |
-|---|---|---|---|---|---|
-| 0 | Free model access | 0.5 | Gemini free tier, Groq, OpenRouter free models, Ollama (local) | Provider switchboard | The same request works on 4 providers by changing one setting, with usage logs and daily caps |
-| 1 | How LLMs work | 1.5 | [Karpathy: Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI), [3Blue1Brown](https://3blue1brown.com/topics/neural-networks) | Sampling and model-comparison lab | Outputs side by side at 3 temperatures, plus a note explaining 3 differences you observed |
-| 2 | APIs and context engineering | 3 | [Vercel AI SDK Academy](https://vercel.com/academy/ai-sdk), [Anthropic: context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Paste-anything-to-typed-JSON extractor | `npm run eval` on 20 labelled examples prints schema-valid rate and field accuracy per provider; deployed |
-| 3 | RAG | 4 | [Anthropic: Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval), [Jason Liu on RAG](https://jxnl.co/writing/2025/01/24/systematically-improving-rag-applications/), [Supabase pgvector workshop](https://github.com/supabase-community/chatgpt-your-files), [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | Retrieval bake-off, then multi-tenant RAG | Recall@5/10 and MRR@10 for 4 search methods on 50+ questions; 0 cross-customer results across 30 adversarial queries |
-| 4 | Agents and MCP | 5 | [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners), [Intro to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) | Agent loop from scratch, then an MCP server, then a human-approval workflow | Loop passes 12 of 15 test cases; a killed worker resumes without repeating tool calls; the approved action runs exactly once |
-| 5 | Evals | 3 | [Evals FAQ by Hamel Husain and Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/), [Anthropic: evals for agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | Test suite in CI, plus an LLM judge checked against your labels | 50+ cases fail CI on a deliberately worse prompt; on held-out data the judge's true-positive and true-negative rates against your labels are 0.85 or better |
-| 6 | Observability | 2 | [Chip Huyen: Building a GenAI Platform](https://huyenchip.com/2024/07/25/genai-platform.html), [Langfuse Academy](https://langfuse.com/academy) | Trace dashboard and prompt versions | p50/p95 latency, time to first token and cost per request on a dashboard; roll back a prompt without redeploying |
-| 7 | Cost and latency | 2 | [OpenAI latency guide](https://developers.openai.com/api/docs/guides/latency-optimization), provider caching docs, [RouteLLM](https://lmsys.org/blog/2024-07-01-routellm) | Caching before/after, then small-model-first routing | Routing reaches 95% of the big model's quality at 50% or less of its cost (or you document why not) |
-| 8 | Deployment | 1.5 | [vercel/chatbot](https://github.com/vercel/chatbot), free tiers of Neon, Clerk, Inngest and Upstash | A $0 multi-tenant slice | A stranger can sign up and run a 5+ minute job; an over-budget customer gets a clear quota message; a rate-limited provider falls back to another model |
-| 9 | AI system design | 2 + parallel | [Hello Interview](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction), [system-design-primer](https://github.com/donnemartin/system-design-primer), [applied-llms.org](https://applied-llms.org/), [Evidently AI case studies](https://www.evidentlyai.com/ml-system-design) | Design doc, then reverse-engineer a published case study | An 11-section design doc with cost math; every part of the case study mapped to a building block |
+| # | Stage | Start with (free) | Mini project | Done when |
+|---|---|---|---|---|
+| 0 | Free model access | Gemini free tier, Groq, OpenRouter free models, Ollama (local) | Provider switchboard | The same request works on 4 providers by changing one setting, with usage logs and daily caps |
+| 1 | How LLMs work | [Karpathy: Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI), [3Blue1Brown](https://3blue1brown.com/topics/neural-networks) | Sampling and model-comparison lab | Outputs side by side at 3 temperatures, plus a note explaining 3 differences you observed |
+| 2 | APIs and context engineering | [Vercel AI SDK Academy](https://vercel.com/academy/ai-sdk), [Anthropic: context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Paste-anything-to-typed-JSON extractor | `npm run eval` on 20 labelled examples prints schema-valid rate and field accuracy per provider; deployed |
+| 3 | RAG | [Anthropic: Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval), [Jason Liu on RAG](https://jxnl.co/writing/2025/01/24/systematically-improving-rag-applications/), [Supabase pgvector workshop](https://github.com/supabase-community/chatgpt-your-files), [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | Retrieval bake-off, then multi-tenant RAG | Recall@5/10 and MRR@10 for 4 search methods on 50+ questions; 0 cross-customer results across 30 adversarial queries |
+| 4 | Agents and MCP | [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners), [Intro to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) | Agent loop from scratch, then an MCP server, then a human-approval workflow | Loop passes 12 of 15 test cases; a killed worker resumes without repeating tool calls; the approved action runs exactly once |
+| 5 | Evals | [Evals FAQ by Hamel Husain and Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/), [Anthropic: evals for agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | Test suite in CI, plus an LLM judge checked against your labels | 50+ cases fail CI on a deliberately worse prompt; on held-out data the judge's true-positive and true-negative rates against your labels are 0.85 or better |
+| 6 | Observability | [Chip Huyen: Building a GenAI Platform](https://huyenchip.com/2024/07/25/genai-platform.html), [Langfuse Academy](https://langfuse.com/academy) | Trace dashboard and prompt versions | p50/p95 latency, time to first token and cost per request on a dashboard; roll back a prompt without redeploying |
+| 7 | Cost and latency | [OpenAI latency guide](https://developers.openai.com/api/docs/guides/latency-optimization), provider caching docs, [RouteLLM](https://lmsys.org/blog/2024-07-01-routellm) | Caching before/after, then small-model-first routing | Routing reaches 95% of the big model's quality at 50% or less of its cost (or you document why not) |
+| 8 | Deployment | [vercel/chatbot](https://github.com/vercel/chatbot), free tiers of Neon, Clerk, Inngest and Upstash | A $0 multi-tenant slice | A stranger can sign up and run a 5+ minute job; an over-budget customer gets a clear quota message; a rate-limited provider falls back to another model |
+| 9 | AI system design | [Hello Interview](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction), [system-design-primer](https://github.com/donnemartin/system-design-primer), [applied-llms.org](https://applied-llms.org/), [Evidently AI case studies](https://www.evidentlyai.com/ml-system-design) | Design doc, then reverse-engineer a published case study | An 11-section design doc with cost math; every part of the case study mapped to a building block |
 
 Each stage in [ROADMAP.md](ROADMAP.md) has the full ordered list of free resources, what to skip, and paid courses with their free alternatives.
 
@@ -127,7 +127,7 @@ flowchart TB
 
 **Why this, and not another PDF chatbot:** the output is a reviewed work product, not a conversation. Isolation between customers is proven by a test that fails if someone breaks it. The eval results and cost per questionnaire are published in the README. Late-2026 job posts on Hacker News ask for LLM features shipped to production, "not just demos".
 
-The 8-week build plan, eval gates, cost targets and the design doc it ships with are in [ROADMAP.md](ROADMAP.md#capstone-a-multi-tenant-security-questionnaire-copilot).
+The step-by-step build plan, eval gates, cost targets and the design doc it ships with are in [ROADMAP.md](ROADMAP.md#capstone-a-multi-tenant-security-questionnaire-copilot).
 
 ---
 
